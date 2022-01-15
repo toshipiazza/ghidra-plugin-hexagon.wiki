@@ -36,3 +36,14 @@ Finally, HexagonPacketAnalyzer sets fallthrough for all instructions in the pack
 As with all architectures, the Hexagon ABI specifies a handful of architecture-specific ELF relocations, which are implemented in [Hexagon_ElfRelocationHandler.java](https://github.com/toshipiazza/ghidra-plugin-hexagon/blob/main/Ghidra/Processors/Hexagon/src/main/java/ghidra/app/util/bin/format/elf/relocation/Hexagon_ElfRelocationHandler.java). 
 
 For more information on the topic consult [Qualcomm Hexagon Application Binary Interface](https://lists.llvm.org/pipermail/llvm-dev/attachments/20190916/21516a52/attachment-0001.pdf)
+
+# ParallelInstructionLanguageHelper
+
+`ParallelInstructionLanguageHelper` is a pre-existing feature/plugin that you can specify in the [pspec](https://github.com/toshipiazza/ghidra-plugin-hexagon/blob/main/Ghidra/Processors/Hexagon/data/languages/hexagon.pspec). But Hexagon requires some changes/improvements to how this feature works:
+
+- Added a new "Parallel Suffix" label for "}" endpacket marker
+- Added "Parallel ||" and "Parallel Suffix" labels to Function Graph by default
+- `SimpleBlockModel` and `BasicBlockModel` are enlightened to respect packet boundaries\
+- Added hook in `DecompileCallbacks.getPcodePacked` to `ParallelInstructionLanguageHelper` to fixup Pcode for entire packet before sending to decompiler
+
+On that last point, `HexagonParallelInstructionLanguageHelper` needs to fixup pcode for all instructions in a packet, in order to emulate the behavior of parallel execution. This is handled in `HexagonPcodeEmitPacked`.
