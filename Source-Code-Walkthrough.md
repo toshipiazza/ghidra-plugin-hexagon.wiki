@@ -9,7 +9,7 @@ The auto-generation script for hexagon.slaspec is loosely adapted from [binja-he
 
 # First-time Disassembly Flow
 
-First, all instructions are disassembled without any context set. This differs from the resulting disassembly in a few notable ways:
+First, all instructions are disassembled without any context set. This differs from the final disassembly in a few notable ways:
 
 1. All duplex sub instructions (consecutive two-byte instructions that appear at the end of a Hexagon packet) will decode as one 4-byte DUPLEX instruction
 2. All pc-relative immediates are incorrect 
